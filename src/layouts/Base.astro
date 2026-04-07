@@ -1,0 +1,66 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import StickyMobileCTA from "../components/StickyMobileCTA.astro";
+import { siteConfig } from "../../site.config";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+}
+
+const { title, description, ogImage, canonicalUrl } = Astro.props;
+const pageTitle = siteConfig.seo.titleTemplate.replace("%s", title);
+const pageDescription = description || siteConfig.seo.defaultDescription;
+const pageOgImage = ogImage || siteConfig.seo.ogImage;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={pageOgImage} />
+  <meta property="og:site_name" content={siteConfig.name} />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href={siteConfig.fonts.googleFontsUrl} rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Tracking -->
+  {siteConfig.tracking.ga4Id && (
+    <script is:inline src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.tracking.ga4Id}`}></script>
+  )}
+  {siteConfig.tracking.ga4Id && (
+    <script is:inline define:vars={{ ga4Id: siteConfig.tracking.ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+    </script>
+  )}
+</head>
+<body class="font-sans text-dark leading-relaxed bg-white" style={`font-family: ${siteConfig.fonts.body}`}>
+  <Nav />
+  <main>
+    <slot />
+  </main>
+  <Footer />
+  <StickyMobileCTA />
+</body>
+</html>

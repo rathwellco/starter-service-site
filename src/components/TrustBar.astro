@@ -1,0 +1,20 @@
+---
+import { siteConfig } from "../../site.config";
+
+interface Props {
+  items?: { text: string; bold?: boolean }[];
+}
+
+const { items = siteConfig.trustBar } = Astro.props;
+---
+
+<section class="bg-primary-dark text-white py-7">
+  <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-center items-center gap-4 md:gap-16">
+    {items.map((item) => (
+      <div class="flex items-center gap-3 text-base font-semibold">
+        <span class="text-green-400 text-xl font-bold">✓</span>
+        <span>{item.text}</span>
+      </div>
+    ))}
+  </div>
+</section>

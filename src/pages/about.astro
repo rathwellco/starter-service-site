@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import TrustBar from "../components/TrustBar.astro";
+import CTABanner from "../components/CTABanner.astro";
+import { siteConfig } from "../../site.config";
+---
+
+<Base title="About Us" description={`Learn about ${siteConfig.name} — trusted professionals serving ${siteConfig.city}.`}>
+  <Hero
+    title="Your Neighbor, Not a Franchise."
+    subtitle="We built this company because we saw too many people get burned by poor communication and sloppy work. We do things differently."
+    short
+  />
+
+  <TrustBar />
+
+  <!-- Story -->
+  <section class="py-20 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-12 items-center">
+        <div class="bg-light rounded-xl h-80 flex items-center justify-center text-grey text-sm">
+          Photo placeholder
+        </div>
+        <div>
+          <h2 class="text-3xl font-extrabold mb-4">Why We Started</h2>
+          <p class="text-grey leading-relaxed mb-4">
+            We saw the same problems over and over — poor communication, surprise costs, missed deadlines,
+            and work that didn't meet expectations. So we decided to build a company that does things right.
+          </p>
+          <p class="text-grey leading-relaxed mb-4">
+            Every project follows a structured process. You get clear communication, transparent pricing,
+            and a team that shows up when they say they will. No excuses, no surprises.
+          </p>
+          <p class="text-grey leading-relaxed">
+            We're local, we're accountable, and we stand behind every project we deliver.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-20 bg-light">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <h2 class="text-3xl font-extrabold text-center mb-12">How We Work</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-4xl mb-4">🤝</div>
+          <h3 class="text-lg font-bold mb-2">Clear Communication</h3>
+          <p class="text-sm text-grey leading-relaxed">You'll always know what's happening, when, and why. No guessing games.</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">📋</div>
+          <h3 class="text-lg font-bold mb-2">Structured Process</h3>
+          <p class="text-sm text-grey leading-relaxed">Every project follows a proven system from consultation through final delivery.</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">✅</div>
+          <h3 class="text-lg font-bold mb-2">Accountability</h3>
+          <p class="text-sm text-grey leading-relaxed">We stand behind our work. If something isn't right, we make it right.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    title="Let's Talk About Your Project"
+    subtitle="Free consultation, transparent quote, no obligation."
+  />
+</Base>

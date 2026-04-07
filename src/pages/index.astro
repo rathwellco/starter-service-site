@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import TrustBar from "../components/TrustBar.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import ProcessSteps from "../components/ProcessSteps.astro";
+import TestimonialSlider from "../components/TestimonialSlider.astro";
+import FAQ from "../components/FAQ.astro";
+import CTABanner from "../components/CTABanner.astro";
+import { siteConfig } from "../../site.config";
+---
+
+<Base title="Home">
+  <Hero
+    title="Professional Services Done Right. No Surprises."
+    subtitle="Licensed, insured, and trusted by homeowners across Ottawa-Gatineau. Transparent pricing, clear timelines, and results you can see."
+    secondaryLabel="View our services →"
+    secondaryHref="/#services"
+  />
+
+  <TrustBar />
+
+  <!-- Services -->
+  <section class="py-20 bg-white" id="services">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">Our Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {siteConfig.services.map((s) => (
+          <ServiceCard
+            icon={s.icon}
+            title={s.name}
+            price={s.price}
+            description={`Professional ${s.name.toLowerCase()} services with transparent pricing and guaranteed results.`}
+            href={`/services/${s.slug}`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <TestimonialSlider
+    items={[
+      { quote: "They delivered exactly what they promised — on time and on budget. Couldn't be happier.", author: "Sarah M.", location: "Ottawa" },
+      { quote: "Professional from start to finish. Clear communication throughout the entire project.", author: "Andrew R.", location: "Gatineau" },
+      { quote: "We finally found a company that does what they say. Highly recommend.", author: "Marie L.", location: "Kanata" },
+    ]}
+  />
+
+  <FAQ
+    items={[
+      { question: "How do I get started?", answer: "Contact us for a free consultation. We'll visit your home, discuss your goals, and provide a detailed quote — all at no cost." },
+      { question: "How long do projects typically take?", answer: "Timelines vary by project scope, but we provide a clear schedule upfront and keep you updated throughout." },
+      { question: "Do you offer financing?", answer: "We can discuss payment options during your consultation to find an arrangement that works for your budget." },
+      { question: "Are you licensed and insured?", answer: "Yes — we are fully licensed and carry comprehensive liability insurance for your protection." },
+      { question: "What areas do you serve?", answer: `We serve ${siteConfig.city} and surrounding areas. Contact us to confirm coverage in your neighborhood.` },
+    ]}
+  />
+
+  <CTABanner
+    title="Ready to Get Started?"
+    subtitle="Contact us today for your free consultation and quote."
+  />
+</Base>

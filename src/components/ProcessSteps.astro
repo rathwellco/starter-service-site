@@ -1,0 +1,43 @@
+---
+import { siteConfig } from "../../site.config";
+
+interface Props {
+  title?: string;
+  steps?: { number: string; title: string; description: string }[];
+}
+
+const { title = "How It Works", steps = siteConfig.process } = Astro.props;
+---
+
+<section class="py-20 bg-white" id="process">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12">{title}</h2>
+    <div class="flex flex-col md:flex-row items-start justify-center gap-0 mb-12">
+      {steps.map((step, i) => (
+        <>
+          <div class="text-center flex-1 max-w-[300px] px-5">
+            <div class="w-14 h-14 rounded-full bg-accent text-white text-2xl font-bold flex items-center justify-center mx-auto mb-4">
+              {step.number}
+            </div>
+            <h3 class="text-lg font-bold mb-2">{step.title}</h3>
+            <p class="text-sm text-grey leading-relaxed">{step.description}</p>
+          </div>
+          {i < steps.length - 1 && (
+            <div class="hidden md:block w-16 h-0.5 bg-accent/30 mt-7 shrink-0"></div>
+          )}
+          {i < steps.length - 1 && (
+            <div class="md:hidden w-0.5 h-10 bg-accent/30 mx-auto"></div>
+          )}
+        </>
+      ))}
+    </div>
+    <div class="text-center">
+      <a
+        href={siteConfig.cta.href}
+        class="inline-block bg-accent text-white px-8 py-4 rounded-lg font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all no-underline"
+      >
+        {siteConfig.cta.label}
+      </a>
+    </div>
+  </div>
+</section>

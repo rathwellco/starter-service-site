@@ -1,0 +1,37 @@
+---
+import { siteConfig } from "../../site.config";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  showPhone?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  ctaLabel = siteConfig.cta.label,
+  ctaHref = siteConfig.cta.href,
+  showPhone = true,
+} = Astro.props;
+---
+
+<section class="bg-dark py-20 text-white text-center">
+  <div class="max-w-[1200px] mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">{title}</h2>
+    {subtitle && <p class="text-lg text-white/75 mb-8">{subtitle}</p>}
+    <a
+      href={ctaHref}
+      class="inline-block bg-accent text-white px-10 py-4 rounded-lg text-lg font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all no-underline shadow-lg"
+    >
+      {ctaLabel}
+    </a>
+    {showPhone && (
+      <p class="mt-6 text-sm text-white/60">
+        or call <a href={`tel:${siteConfig.phoneRaw}`} class="text-accent font-semibold no-underline">{siteConfig.phone}</a>
+      </p>
+    )}
+  </div>
+</section>

@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1F4DB6;
+  --color-primary-dark: #17398a;
+  --color-accent: #F26522;
+  --color-accent-hover: #e0551a;
+  --color-dark: #111111;
+  --color-light: #F5F5F5;
+  --color-grey: #666666;
+  --color-grey-mid: #E8E8E8;
+}
+
+/* Base styles */
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }

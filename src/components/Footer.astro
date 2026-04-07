@@ -1,0 +1,52 @@
+---
+import { siteConfig } from "../../site.config";
+---
+
+<footer class="bg-[#0a0a0a] pt-16 text-white/70">
+  <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <!-- Brand -->
+    <div>
+      <a href="/" class="text-2xl font-bold text-white no-underline">
+        {siteConfig.logo.text}<span class="text-accent">{siteConfig.logo.highlight}</span>
+      </a>
+      <p class="text-sm text-white/40 mt-2">{siteConfig.footer.description}</p>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Services</h4>
+      {siteConfig.services.map((s) => (
+        <a href={`/services/${s.slug}`} class="block text-sm text-white/60 hover:text-white mb-2 no-underline">
+          {s.name}
+        </a>
+      ))}
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contact</h4>
+      <a href={`tel:${siteConfig.phoneRaw}`} class="block text-sm text-white/60 hover:text-white mb-2 no-underline">
+        {siteConfig.phone}
+      </a>
+      <a href={`mailto:${siteConfig.email}`} class="block text-sm text-white/60 hover:text-white mb-2 no-underline">
+        {siteConfig.email}
+      </a>
+      <p class="text-sm">{siteConfig.address}</p>
+    </div>
+
+    <!-- Service Areas -->
+    <div>
+      <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Areas We Serve</h4>
+      {siteConfig.footer.serviceAreas.map((area) => (
+        <p class="text-sm mb-1">{area}</p>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="mt-10 py-5 border-t border-white/10 text-center text-xs text-white/35">
+    <div class="max-w-[1200px] mx-auto px-6">
+      <p>{siteConfig.footer.copyright}</p>
+    </div>
+  </div>
+</footer>

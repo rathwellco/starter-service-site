@@ -1,0 +1,53 @@
+---
+import { siteConfig } from "../../site.config";
+
+interface Props {
+  title: string;
+  subtitle: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  short?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  ctaLabel = siteConfig.cta.label,
+  ctaHref = siteConfig.cta.href,
+  secondaryLabel,
+  secondaryHref,
+  short = false,
+} = Astro.props;
+---
+
+<section class:list={[
+  "relative bg-gradient-to-br from-[#0d1f4a]/90 via-primary/80 to-primary/75 text-white",
+  short ? "py-20" : "py-20 md:py-28"
+]}>
+  <div class="absolute inset-0 bg-[#1a1a2e] -z-10"></div>
+  <div class="max-w-[1200px] mx-auto px-6">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight tracking-tight mb-6">
+        {title}
+      </h1>
+      <p class="text-lg text-white/90 leading-relaxed max-w-xl mb-8">
+        {subtitle}
+      </p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <a
+          href={ctaHref}
+          class="inline-block bg-accent text-white px-8 py-4 rounded-lg text-base font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all no-underline shadow-lg"
+        >
+          {ctaLabel}
+        </a>
+        {secondaryLabel && secondaryHref && (
+          <a href={secondaryHref} class="text-white font-semibold border-b-2 border-white/40 hover:border-white pb-0.5 no-underline">
+            {secondaryLabel}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

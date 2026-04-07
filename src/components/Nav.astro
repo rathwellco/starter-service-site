@@ -1,0 +1,72 @@
+---
+import { siteConfig } from "../../site.config";
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-grey-mid">
+  <div class="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[72px]">
+    <!-- Logo -->
+    <a href="/" class="text-xl font-extrabold tracking-tight text-primary no-underline">
+      {siteConfig.logo.text}<span class="text-accent">{siteConfig.logo.highlight}</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-7">
+      {siteConfig.nav.map((item) => (
+        <a href={item.href} class="text-sm font-medium text-dark/75 hover:text-dark transition-opacity no-underline">
+          {item.label}
+        </a>
+      ))}
+      <a
+        href={siteConfig.cta.href}
+        class="bg-accent text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent-hover hover:-translate-y-0.5 transition-all no-underline"
+      >
+        {siteConfig.cta.label}
+      </a>
+    </nav>
+
+    <!-- Hamburger -->
+    <button
+      id="hamburger"
+      class="md:hidden flex flex-col gap-[5px] p-2 bg-transparent border-none cursor-pointer"
+      aria-label="Menu"
+    >
+      <span class="block w-6 h-0.5 bg-dark transition-transform"></span>
+      <span class="block w-6 h-0.5 bg-dark transition-opacity"></span>
+      <span class="block w-6 h-0.5 bg-dark transition-transform"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden fixed top-[72px] left-0 right-0 bottom-0 bg-white flex-col items-center justify-center gap-6 z-40">
+    {siteConfig.nav.map((item) => (
+      <a href={item.href} class="text-lg font-semibold text-dark no-underline">
+        {item.label}
+      </a>
+    ))}
+    <a
+      href={siteConfig.cta.href}
+      class="bg-accent text-white px-8 py-3 rounded-lg font-semibold no-underline"
+    >
+      {siteConfig.cta.label}
+    </a>
+    <a href={`tel:${siteConfig.phoneRaw}`} class="text-accent font-semibold">
+      {siteConfig.phone}
+    </a>
+  </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-[72px]"></div>
+
+<script>
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobile-menu");
+  hamburger?.addEventListener("click", () => {
+    const isOpen = mobileMenu?.classList.toggle("hidden") === false;
+    if (isOpen) {
+      mobileMenu?.classList.add("flex");
+    } else {
+      mobileMenu?.classList.remove("flex");
+    }
+  });
+</script>

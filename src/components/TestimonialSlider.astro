@@ -1,0 +1,30 @@
+---
+interface Testimonial {
+  quote: string;
+  author: string;
+  location?: string;
+}
+
+interface Props {
+  title?: string;
+  items: Testimonial[];
+}
+
+const { title = "What Our Clients Say", items } = Astro.props;
+---
+
+<section class="bg-primary text-white py-16 text-center">
+  <div class="max-w-[1200px] mx-auto px-6">
+    {title && <h2 class="text-3xl font-extrabold mb-8">{title}</h2>}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {items.map((t) => (
+        <div class="bg-white/10 rounded-xl p-6">
+          <p class="text-lg italic text-white/95 leading-relaxed mb-4">"{t.quote}"</p>
+          <p class="text-sm font-semibold">
+            — {t.author}{t.location && <span class="text-white/60">, {t.location}</span>}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

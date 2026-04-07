@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { siteConfig } from "../../site.config";
+---
+
+<Base title="Contact" description={`Get in touch with ${siteConfig.name}. Free consultation and quote for your project.`}>
+  <Hero
+    title="Get In Touch"
+    subtitle="Ready to start your project? Contact us for a free consultation and detailed quote."
+    short
+    ctaLabel={`Call ${siteConfig.phone}`}
+    ctaHref={`tel:${siteConfig.phoneRaw}`}
+  />
+
+  <div class="py-20 bg-white">
+    <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 md:grid-cols-[1fr_400px] gap-12">
+      <!-- Form -->
+      <div>
+        <ContactForm />
+      </div>
+
+      <!-- Contact Info Sidebar -->
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-lg font-bold mb-2">Phone</h3>
+          <a href={`tel:${siteConfig.phoneRaw}`} class="text-accent font-semibold text-lg no-underline">
+            {siteConfig.phone}
+          </a>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-2">Email</h3>
+          <a href={`mailto:${siteConfig.email}`} class="text-accent font-semibold no-underline">
+            {siteConfig.email}
+          </a>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-2">Address</h3>
+          <p class="text-grey">{siteConfig.address}</p>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold mb-2">Hours</h3>
+          <p class="text-grey">Monday – Friday: 8am – 6pm</p>
+          <p class="text-grey">Saturday: 9am – 2pm</p>
+          <p class="text-grey">Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
